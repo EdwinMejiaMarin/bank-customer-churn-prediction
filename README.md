@@ -26,6 +26,7 @@ Construir y comparar modelos de clasificación que estimen la probabilidad de qu
 4. **División:** 80 % entrenamiento y 20 % test, estratificada por `churn` y con `random_state=42`.
 5. **Modelado:** validación cruzada estratificada de 5 pliegues con ROC-AUC para comparar regresión logística, Random Forest, Gradient Boosting, AdaBoost y SVC.
 6. **Evaluación final:** se entrena el mejor modelo en todo el conjunto de entrenamiento y se evalúa en el conjunto de test.
+7. **Interpretabilidad con SHAP:** al final del notebook se calculan los valores SHAP del modelo (`TreeExplainer`) sobre el conjunto de test y se dibuja un `summary_plot` con dirección e intensidad del impacto de cada variable.
 
 ## Resultados
 
@@ -53,13 +54,36 @@ Construir y comparar modelos de clasificación que estimen la probabilidad de qu
 
 Las variables con mayor peso en el modelo son `age` (0,365), `products_number` (0,284), `active_member` (0,061), `balance` (0,053) y `country_Germany` (0,052), seguidas de `balance_per_product` (0,049).
 
+## Interpretación con SHAP (en sencillo)
+
+![SHAP summary plot](images/shap_summary.png)
+
+**Cómo leer el gráfico:** cada punto es un cliente del conjunto de test. El eje horizontal indica cuánto empuja ese cliente la predicción hacia **churn** (a la derecha, valor positivo) o hacia **permanecer** (a la izquierda, valor negativo). El color representa el valor de la variable: rojo = valor alto, azul = valor bajo. Las variables están ordenadas de mayor a menor impacto.
+
+**Qué nos dice el modelo, en palabras simples:**
+
+- **Número de productos (`products_number`) es lo que más pesa, y no es lineal:**
+  - **2 productos** es la situación más segura: solo el **7,6 %** de esos clientes se van (puntos a la izquierda).
+  - **1 producto** sube el riesgo a **27,7 %** (el grupo azul, a la derecha).
+  - **3 productos** lo dispara a **82,7 %** y **4 productos** llegan al **100 %** (los puntos rojos más a la derecha).
+- **Edad (`age`):** a mayor edad, mayor riesgo. Los clientes que se van tienen en promedio **44,8 años** frente a **37,4** de los que se quedan.
+- **País (`country_Germany`):** ser de **Alemania** aumenta claramente la probabilidad de churn (**32,4 %** de churn) frente a Francia o España (**~16 %**).
+- **Cliente activo (`active_member`):** los clientes **inactivos** se van casi el doble (**26,9 %**) que los activos (**14,3 %**).
+- **Género (`gender_Female`):** las **mujeres** muestran mayor probabilidad de churn en el modelo (**25,1 %** vs **16,5 %** en hombres).
+- **Saldo (`balance`, `balance_per_product`):** saldos más altos empujan ligeramente hacia el churn (saldo promedio de quien se va: **91.108** vs **72.745** de quien se queda).
+- **Poco impacto:** `tenure`, `credit_card`, `country_Spain` y los grupos de edad más finos casi no mueven la predicción.
+
+**En una frase:** las señales que más aumentan el riesgo son edad avanzada, tener 3 o 4 productos, ser de Alemania, estar inactivo, saldo alto y género femenino; lo que más protege es tener 2 productos y estar activo.
+
 ## Estructura del repositorio
 
 ```
 Bank Customer Churn/
-├── Analysis.ipynb            # Notebook completo: EDA, modelado y predicción
+├── Analysis.ipynb            # Notebook completo: EDA, modelado, predicción y SHAP
 ├── Customer_data.csv         # Dataset (10.000 clientes)
 ├── best_model_pipeline.pkl   # Pipeline entrenado (preprocesamiento + Gradient Boosting)
+├── images/
+│   └── shap_summary.png      # Gráfico SHAP de interpretabilidad
 ├── requirements.txt          # Dependencias de Python
 └── README.md
 ```
@@ -90,5 +114,6 @@ model = joblib.load("best_model_pipeline.pkl")
 - pandas, NumPy
 - matplotlib, seaborn
 - scikit-learn
+- shap
 - joblib
 - Jupyter Notebook / Visual Studio Code
