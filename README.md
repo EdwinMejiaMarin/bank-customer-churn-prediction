@@ -73,7 +73,7 @@ Las variables con mayor peso en el modelo son `age` (0,365), `products_number` (
 - **Saldo (`balance`, `balance_per_product`):** saldos más altos empujan ligeramente hacia el churn (saldo promedio de quien se va: **91.108** vs **72.745** de quien se queda).
 - **Poco impacto:** `tenure`, `credit_card`, `country_Spain` y los grupos de edad más finos casi no mueven la predicción.
 
-**En una frase:** las señales que más aumentan el riesgo son edad avanzada, tener 3 o 4 productos, ser de Alemania, estar inactivo, saldo alto y género femenino; lo que más protege es tener 2 productos y estar activo.
+Las señales que más aumentan el riesgo son edad avanzada, tener 3 o 4 productos, ser de Alemania, estar inactivo, saldo alto y género femenino; lo que más protege es tener 2 productos y estar activo.
 
 ## Estructura del repositorio
 
