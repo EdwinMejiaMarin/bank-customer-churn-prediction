@@ -54,13 +54,13 @@ Construir y comparar modelos de clasificación que estimen la probabilidad de qu
 
 Las variables con mayor peso en el modelo son `age` (0,365), `products_number` (0,284), `active_member` (0,061), `balance` (0,053) y `country_Germany` (0,052), seguidas de `balance_per_product` (0,049).
 
-## Interpretación con SHAP (en sencillo)
+## Interpretación con SHAP
 
 ![SHAP summary plot](images/shap_summary.png)
 
 **Cómo leer el gráfico:** cada punto es un cliente del conjunto de test. El eje horizontal indica cuánto empuja ese cliente la predicción hacia **churn** (a la derecha, valor positivo) o hacia **permanecer** (a la izquierda, valor negativo). El color representa el valor de la variable: rojo = valor alto, azul = valor bajo. Las variables están ordenadas de mayor a menor impacto.
 
-**Qué nos dice el modelo, en palabras simples:**
+**Qué nos dice el modelo:**
 
 - **Número de productos (`products_number`) es lo que más pesa, y no es lineal:**
   - **2 productos** es la situación más segura: solo el **7,6 %** de esos clientes se van (puntos a la izquierda).
