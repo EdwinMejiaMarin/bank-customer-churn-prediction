@@ -1,6 +1,6 @@
 # Bank Customer Churn Prediction
 
-**English** | [Espa?ol](README.es.md)
+**English** | [Español](README.es.md)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
