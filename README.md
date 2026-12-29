@@ -2,11 +2,12 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-ML-AA4A44)
 ![SHAP](https://img.shields.io/badge/SHAP-Interpretability-8CAAE6)
 
 ![Cross-validated ROC-AUC by model](images/model_comparison.png)
 
-A machine learning case study on **10,000 retail-banking customers** that identifies who is likely to leave, quantifies the main churn drivers and translates them into retention actions. The project compares five classifiers with stratified cross-validation, evaluates the best model on a holdout set and explains its predictions with SHAP.
+A machine learning case study on **10,000 retail-banking customers** that identifies who is likely to leave, quantifies the main churn drivers and translates them into retention actions. The project compares six classifiers — including **XGBoost** — with stratified cross-validation, evaluates the best model on a holdout set and explains its predictions with SHAP.
 
 ---
 
@@ -26,6 +27,7 @@ The bank loses **20.37% of its customers** to churn. Retention campaigns are exp
 |---|---|
 | Dataset | 10,000 customers, 12 columns, 20.37% churn |
 | Best model (5-fold CV) | **Gradient Boosting — ROC-AUC 0.865** (std 0.010) |
+| XGBoost (5-fold CV) | ROC-AUC 0.843 (std 0.013) — benchmarked, not best |
 | Holdout ROC-AUC | **0.871** |
 | Holdout accuracy | 0.869 |
 | Holdout precision / recall / F1 | 0.788 / 0.484 / 0.600 |
@@ -82,7 +84,7 @@ The default 0.5 threshold catches about **48% of holdout churners** with 78.8% p
 - **Target:** `churn` (1 = leaves, 0 = stays).
 - **Feature engineering:** `balance_per_product`, `salary_balance_ratio`, `age_group`, `tenure_bucket`, `high_balance`.
 - **Preprocessing:** median/mode imputation, standard scaling and one-hot encoding inside a scikit-learn `ColumnTransformer` + `Pipeline`.
-- **Validation:** stratified 80/20 train-test split (`random_state=42`) and 5-fold stratified cross-validation on the training set. Models: Logistic Regression, Random Forest, Gradient Boosting, AdaBoost and SVC.
+- **Validation:** stratified 80/20 train-test split (`random_state=42`) and 5-fold stratified cross-validation on the training set. Models: Logistic Regression, Random Forest, Gradient Boosting, AdaBoost, SVC and XGBoost.
 
 ### Cross-validation ROC-AUC
 
@@ -92,6 +94,7 @@ The default 0.5 threshold catches about **48% of holdout churners** with 78.8% p
 | Random Forest | 0.8476 | 0.0158 |
 | **Gradient Boosting** | **0.8650** | **0.0096** |
 | AdaBoost | 0.8432 | 0.0131 |
+| XGBoost | 0.8428 | 0.0133 |
 | SVC | 0.8348 | 0.0077 |
 
 ---
@@ -131,7 +134,7 @@ model = joblib.load("best_model_pipeline.pkl")
 
 ## Stack
 
-Python · pandas · NumPy · matplotlib · seaborn · scikit-learn · SHAP · joblib · Jupyter Notebook
+Python · pandas · NumPy · matplotlib · seaborn · scikit-learn · XGBoost · SHAP · joblib · Jupyter Notebook
 
 ## Author
 
